@@ -32,6 +32,11 @@
 @media (prefers-color-scheme: dark){:root[data-level="G"]:not([data-theme="light"]){--bg:#0e1823; --surface:#162434; --ink:#e2edf8; --muted:#9ab0c5; --line:#283d53; --leaf:#5aaae8; --leaf2:#3d84c4; --leaf-ink:#0e1823; --good:#6cb8f0; --good-soft:#15304b; --skip-soft:#203142; --grey:#31404f; --grey-ink:#e2edf8; color-scheme:dark;}}
 :root[data-level="G"][data-theme="dark"]{--bg:#0e1823; --surface:#162434; --ink:#e2edf8; --muted:#9ab0c5; --line:#283d53; --leaf:#5aaae8; --leaf2:#3d84c4; --leaf-ink:#0e1823; --good:#6cb8f0; --good-soft:#15304b; --skip-soft:#203142; --grey:#31404f; --grey-ink:#e2edf8; color-scheme:dark;}
 .lv[data-l="G"] .L{color:#2f7fc4}
+/* Level E: same look, yellow palette */
+:root[data-level="E"]{--bg:#fcf3d4; --surface:#fffdf4; --ink:#3a3012; --muted:#7a6b3a; --line:#eedfa8; --leaf:#b98a00; --leaf2:#f2c94c; --leaf-ink:#ffffff; --good:#b98a00; --good-soft:#fcefc0; --skip-soft:#f3eedc; --grey:#e5dec6; --grey-ink:#3a3012;}
+@media (prefers-color-scheme: dark){:root[data-level="E"]:not([data-theme="light"]){--bg:#1d1a0e; --surface:#29251a; --ink:#f4ecd2; --muted:#c2b68f; --line:#463f26; --leaf:#f2c230; --leaf2:#b8901a; --leaf-ink:#1d1a0e; --good:#f2c230; --good-soft:#3d3416; --skip-soft:#2f2a1c; --grey:#3d3828; --grey-ink:#f4ecd2; color-scheme:dark;}}
+:root[data-level="E"][data-theme="dark"]{--bg:#1d1a0e; --surface:#29251a; --ink:#f4ecd2; --muted:#c2b68f; --line:#463f26; --leaf:#f2c230; --leaf2:#b8901a; --leaf-ink:#1d1a0e; --good:#f2c230; --good-soft:#3d3416; --skip-soft:#2f2a1c; --grey:#3d3828; --grey-ink:#f4ecd2; color-scheme:dark;}
+.lv[data-l="E"] .L{color:#b98a00}
 body{transition:background-color .25s}
 
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
@@ -49,7 +54,7 @@ p{margin:0}
 .muted{color:var(--muted)}
 .eyebrow{font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf)}
 .panel{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px}
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .lv{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:18px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
 .lv:hover:not(:disabled){border-color:var(--leaf)}
 .lv .k{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -110,7 +115,7 @@ pre{margin:0;font-size:.8rem;background:var(--bg);border:1.5px solid var(--line)
 footer{text-align:center;font-size:.85rem;color:var(--muted)}
 @media (max-width:420px){.panel{padding:18px} h1{font-size:1.6rem} .lv .L{font-size:2.1rem}}
 @media (prefers-reduced-motion:no-preference){.panel{animation:rise .25s ease-out}@keyframes rise{from{transform:translateY(6px)}to{transform:none}}}
-@media (max-width:480px){.list{gap:6px} .book{padding:7px;gap:5px;border-radius:12px} .book .t{font-size:.74rem;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:auto} .book .m{font-size:.64rem} .cover{width:26px;height:34px;font-size:.8rem;border-radius:4px 7px 7px 4px}}
+@media (max-width:480px){.lv{padding:14px 4px} .lv .L{font-size:1.9rem} .lv .n{font-size:.72rem} .list{gap:6px} .book{padding:7px;gap:5px;border-radius:12px} .book .t{font-size:.74rem;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:auto} .book .m{font-size:.64rem} .cover{width:26px;height:34px;font-size:.8rem;border-radius:4px 7px 7px 4px}}
 </style>
 
 <div class="wrap">
@@ -127,7 +132,7 @@ footer{text-align:center;font-size:.85rem;color:var(--muted)}
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxt6SHaYY6XdJR-ilbI9T5v4CAG3OjLbPgYCcBZI2cKWdY9m4wtlQY-CGmTX8GzhuCi/exec";
 const STUDENTS = ["Edwin", "Sophia"];
 // To add a level: upload data/level-g.json (same shape as level-f.json). The button turns on by itself.
-const LEVELS = ["F", "G", "I"];
+const LEVELS = ["E", "F", "G", "I"];
 
 /* ===== APP ===== */
 const app = document.getElementById("app"), lvTag = document.getElementById("lvTag");
@@ -137,9 +142,20 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 // Sending works on GitHub Pages and local previews. The claude.ai preview blocks outside connections.
 const LIVE = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 
+function normalize(d){
+  const books=(d.books||d).map((b,i)=>({
+    title:(b.title||b.book_title||'').trim(),
+    book_id:b.book_id||('book_'+(i+1)),
+    questions:b.questions.map(q=>({
+      number:q.number, question:q.question, optional:q.optional,
+      options:Array.isArray(q.options)?q.options:Object.keys(q.options).sort().map(k=>({label:k,text:q.options[k]})),
+      answer:q.answer||q.correct_answer }))
+  }));
+  return {level:d.level, books};
+}
 async function loadLevels(){
   await Promise.all(LEVELS.map(async L=>{
-    try{ const r=await fetch(`data/level-${L.toLowerCase()}.json`); DATA[L]= r.ok ? await r.json() : null; }
+    try{ const r=await fetch(`data/level-${L.toLowerCase()}.json`); DATA[L]= r.ok ? normalize(await r.json()) : null; }
     catch(e){ DATA[L]=null; }
   }));
 }
