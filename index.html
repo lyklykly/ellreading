@@ -27,6 +27,18 @@
   --leaf:#d97757; --leaf2:#c96442; --leaf-ink:#1f1e1d; --sun:#d97757; --sun-soft:#3a2e28;
   --good:#e08a6c; --bad:#e8836f; --bad-soft:#3b2421; --good-soft:#3a2c26; --skip-soft:#2b2b29; --orange:#d97757; --orange-ink:#1f1e1d; --grey:#3e3e3a; --grey-ink:#f5f4ee; color-scheme:dark}
 *{box-sizing:border-box}
+/* Level accents (background stays the same): E gold, F green, G blue; O and others use the base orange-brown */
+:root[data-level="E"], .lv[data-l="E"]{--leaf:#a3863a; --leaf2:#d6c287; --good:#a3863a; --good-soft:#efe7cc;}
+:root[data-level="F"], .lv[data-l="F"]{--leaf:#2f8f6b; --leaf2:#5fb88f; --good:#2f8f6b; --good-soft:#e2f4ec;}
+:root[data-level="G"], .lv[data-l="G"]{--leaf:#2f7fc4; --leaf2:#6db4ea; --good:#2f7fc4; --good-soft:#e0eefa;}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"])[data-level="E"], :root:not([data-theme="light"]) .lv[data-l="E"]{--leaf:#d6b65a; --leaf2:#a3863a; --good:#d6b65a; --good-soft:#3d3416;}
+:root:not([data-theme="light"])[data-level="F"], :root:not([data-theme="light"]) .lv[data-l="F"]{--leaf:#4fc193; --leaf2:#2f8f6b; --good:#4fc193; --good-soft:#173a2e;}
+:root:not([data-theme="light"])[data-level="G"], :root:not([data-theme="light"]) .lv[data-l="G"]{--leaf:#5aaae8; --leaf2:#3d84c4; --good:#5aaae8; --good-soft:#15304b;}
+}
+:root[data-theme="dark"][data-level="E"], :root[data-theme="dark"] .lv[data-l="E"]{--leaf:#d6b65a; --leaf2:#a3863a; --good:#d6b65a; --good-soft:#3d3416;}
+:root[data-theme="dark"][data-level="F"], :root[data-theme="dark"] .lv[data-l="F"]{--leaf:#4fc193; --leaf2:#2f8f6b; --good:#4fc193; --good-soft:#173a2e;}
+:root[data-theme="dark"][data-level="G"], :root[data-theme="dark"] .lv[data-l="G"]{--leaf:#5aaae8; --leaf2:#3d84c4; --good:#5aaae8; --good-soft:#15304b;}
 
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
