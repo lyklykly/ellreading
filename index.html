@@ -72,7 +72,6 @@ p{margin:0}
 .book:hover{border-color:var(--leaf)}
 .cover{flex:none;width:44px;height:56px;border-radius:6px 10px 10px 6px;background:linear-gradient(135deg,var(--leaf),var(--leaf2));display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:700;font-size:1.15rem;box-shadow:inset 5px 0 0 rgba(0,0,0,.12)}
 .book .t{display:block;font-family:var(--display);font-weight:510;font-size:1.05rem;line-height:1.25;overflow-wrap:anywhere}
-.book .m{font-size:.85rem;color:var(--muted)}
 .search{font:inherit;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:inherit}
 .progress{display:flex;gap:6px}
 .progress span{flex:1;height:8px;border-radius:99px;background:var(--line)}
@@ -119,7 +118,7 @@ pre{margin:0;font-size:.8rem;background:var(--bg);border:1.5px solid var(--line)
 footer{text-align:center;font-size:.85rem;color:var(--muted)}
 @media (max-width:420px){.panel{padding:18px} h1{font-size:1.6rem} .lv .L{font-size:2.1rem}}
 @media (prefers-reduced-motion:no-preference){.panel{animation:rise .25s ease-out}@keyframes rise{from{transform:translateY(6px)}to{transform:none}}}
-@media (max-width:480px){.levels{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))} .lv{padding:12px 2px;border-radius:14px} .lv .k{font-size:.6rem} .lv .L{font-size:1.6rem} .lv .n{font-size:.62rem;text-align:center} .list{gap:6px} .book{padding:7px;gap:5px;border-radius:12px} .book .t{font-size:.74rem;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:auto} .book .m{font-size:.64rem} .cover{width:26px;height:34px;font-size:.8rem;border-radius:4px 7px 7px 4px}}
+@media (max-width:480px){.levels{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))} .lv{padding:12px 2px;border-radius:14px} .lv .k{font-size:.6rem} .lv .L{font-size:1.6rem} .lv .n{font-size:.62rem;text-align:center} .list{gap:6px} .book{padding:7px;gap:5px;border-radius:12px} .book .t{font-size:.74rem;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:auto} .cover{width:26px;height:34px;font-size:.8rem;border-radius:4px 7px 7px 4px}}
 /* OpenDyslexic (regular also covers the light-bold 510 titles) */
 @font-face{font-family:"OpenDyslexic";font-weight:400 550;font-style:normal;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.0/files/opendyslexic-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"OpenDyslexic";font-weight:551 900;font-style:normal;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.0/files/opendyslexic-latin-700-normal.woff2") format("woff2")}
@@ -129,12 +128,12 @@ footer{text-align:center;font-size:.85rem;color:var(--muted)}
 :root:is([data-level="E"],[data-level="F"],[data-level="G"]) .wrap{letter-spacing:.02em;word-spacing:.08em;line-height:1.6}
 :root:is([data-level="E"],[data-level="F"],[data-level="G"]) :is(h1,h2){line-height:1.45}
 :root:is([data-level="E"],[data-level="F"],[data-level="G"]) .book .t{line-height:1.4}
-@media (max-width:480px){.panel:has(.list){padding-inline:10px} .list{gap:5px} .book{padding:7px 5px} .book .t{max-width:100%} .book .m{letter-spacing:0;word-spacing:0} .name{padding-inline:2px;font-size:1.15rem}}
+@media (max-width:480px){.panel:has(.list){padding-inline:10px} .list{gap:5px} .book{padding:7px 5px} .book .t{max-width:100%} .name{padding-inline:2px;font-size:1.15rem}}
 /* Levels E, F: OpenDyslexic. It is wide and already loosely spaced, so no extra letter spacing. */
 :root:is([data-level="E"],[data-level="F"]){--display:"OpenDyslexic","Lexend",Verdana,sans-serif; --body:"OpenDyslexic","Lexend",Verdana,sans-serif}
 :root:is([data-level="E"],[data-level="F"]) .wrap{letter-spacing:0;word-spacing:-.15em;font-size:16px}
 :root:is([data-level="E"],[data-level="F"]) .book .t{font-size:.95rem}
-@media (max-width:480px){:root:is([data-level="E"],[data-level="F"]) .book .t{font-size:.72rem;letter-spacing:-.115em;word-spacing:-.2em} :root:is([data-level="E"],[data-level="F"]) .book .m{font-size:.56rem;letter-spacing:-.07em;word-spacing:-.2em} :root:is([data-level="E"],[data-level="F"]) .btn{padding-inline:14px;font-size:1rem;letter-spacing:-.04em} :root:is([data-level="E"],[data-level="F"]) .name{font-size:1.02rem;letter-spacing:-.07em} :root:is([data-level="E"],[data-level="F"]) .score-line{font-size:1.45rem;letter-spacing:-.07em;word-spacing:-.25em}}
+@media (max-width:480px){:root:is([data-level="E"],[data-level="F"]) .book .t{font-size:.72rem;letter-spacing:-.115em;word-spacing:-.2em} :root:is([data-level="E"],[data-level="F"]) .btn{padding-inline:14px;font-size:1rem;letter-spacing:-.04em} :root:is([data-level="E"],[data-level="F"]) .name{font-size:1.02rem;letter-spacing:-.07em} :root:is([data-level="E"],[data-level="F"]) .score-line{font-size:1.45rem;letter-spacing:-.07em;word-spacing:-.25em}}
 </style>
 
 <div class="wrap">
@@ -203,7 +202,7 @@ function books(L, filter=""){
     <input class="search" id="q" type="search" placeholder="Type the book title" value="${esc(filter)}" aria-label="Find a book">
     <div class="list">${shown.length?shown.map(({b,i})=>`<button class="book" data-i="${i}">
       <span class="cover">${esc(b.title[0])}</span>
-      <span class="t">${esc(b.title)}</span><span class="m">${b.questions.length} questions</span></button>`).join(""):`<p class="muted">No book matches “${esc(filter)}”.</p>`}</div>
+      <span class="t">${esc(b.title)}</span></button>`).join(""):`<p class="muted">No book matches “${esc(filter)}”.</p>`}</div>
     <div class="row"><button class="btn ghost" id="back">← Levels</button></div>
   </div>`;
   fitTitles();
